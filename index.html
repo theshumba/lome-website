@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lomé — The sun's out. So are you.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F2E8;
+  --cream-deep: #EFE7D4;
+  --ink: #1A1A1A;
+  --ink-soft: #2A2A2A;
+  --sunshine: #F0D16A;
+  --sunshine-deep: #E5C04A;
+  --sea: #2878B8;
+  --sea-deep: #1E5F94;
+  --terracotta: #C4552A;
+  --muted: #8A8272;
+  --soft-line: rgba(26, 26, 26, 0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.serif { font-family: 'Fraunces', Georgia, serif; }
+.italic { font-style: italic; }
+
+/* Marquee Banner */
+.marquee {
+  background: var(--ink);
+  color: var(--sunshine);
+  padding: 10px 0;
+  overflow: hidden;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  white-space: nowrap;
+  position: relative;
+}
+.marquee-track {
+  display: inline-block;
+  animation: marquee 40s linear infinite;
+  padding-right: 40px;
+}
+.marquee-track span { margin: 0 32px; letter-spacing: 0.04em; }
+.marquee-track span::before {
+  content: "✶";
+  display: inline-block;
+  margin-right: 32px;
+  color: var(--sunshine);
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 0.5px solid var(--soft-line);
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+}
+.nav { display: flex; gap: 32px; }
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.nav a:hover { opacity: 0.55; }
+.header-actions { display: flex; gap: 24px; align-items: center; }
+.header-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: var(--ink);
+  font-family: inherit;
+  padding: 0;
+  position: relative;
+}
+.header-actions button:hover { opacity: 0.55; }
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: var(--sunshine);
+  color: var(--ink);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Page Views */
+.view { display: none; min-height: calc(100vh - 60px); }
+.view.active { display: block; }
+
+/* HOMEPAGE */
+.hero {
+  position: relative;
+  padding: 80px 40px 60px;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.hero-tagline-sup {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  letter-spacing: 0.01em;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(60px, 8vw, 112px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+.hero h1 .accent { color: var(--terracotta); font-style: italic; }
+.hero-blurb {
+  font-size: 17px;
+  max-width: 440px;
+  color: var(--ink-soft);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+.hero-cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+  border-radius: 2px;
+}
+.btn:hover { background: var(--terracotta); }
+.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.secondary:hover { background: var(--ink); color: var(--cream); }
+.btn-arrow { font-size: 16px; transition: transform 0.3s; }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* Hero illustration */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1/1;
+  background: var(--sunshine);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 560px;
+  margin-left: auto;
+  overflow: hidden;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  border: 1px dashed var(--ink);
+  border-radius: 50%;
+  opacity: 0.2;
+}
+.hero-visual svg { width: 80%; height: auto; position: relative; z-index: 2; }
+
+.hero-sticker {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 120px;
+  height: 120px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  text-align: center;
+  padding: 10px;
+  transform: rotate(-12deg);
+  line-height: 1.2;
+  animation: wobble 6s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  padding: 20px 0 40px;
+  letter-spacing: 0.02em;
+}
+.scroll-indicator .line {
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+  margin: 0 14px;
+  vertical-align: middle;
+}
+
+/* Section Title */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 40px;
+  max-width: 1400px;
+  margin: 0 auto 40px;
+}
+.section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-weight: 500;
+}
+.section-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.section-header h2 em { color: var(--terracotta); }
+
+/* Product Grid */
+.products {
+  padding: 80px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.product-card {
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+.product-card:hover { transform: translateY(-4px); }
+.product-image {
+  aspect-ratio: 4/5;
+  background: var(--cream-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+.product-card:nth-child(1) .product-image { background: #F3E5D0; }
+.product-card:nth-child(2) .product-image { background: #D4A972; }
+.product-card:nth-child(3) .product-image { background: #2A3845; }
+.product-card:nth-child(4) .product-image { background: #E8B896; }
+.product-image svg { width: 72%; height: auto; transition: transform 0.5s ease; }
+.product-card:hover .product-image svg { transform: scale(1.05) rotate(-2deg); }
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--ink);
+  color: var(--sunshine);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 5px 10px;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 2px;
+}
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 4px;
+}
+.product-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.product-name .italic-sub {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 14px;
+  display: block;
+  margin-top: 2px;
+}
+.product-price {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Editorial Story Section */
+.story {
+  padding: 120px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.story-image {
+  aspect-ratio: 4/5;
+  background: var(--sea);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.story-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, var(--sunshine) 0%, transparent 40%);
+  opacity: 0.4;
+}
+.story-image svg { width: 65%; z-index: 2; }
+.story h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin-bottom: 32px;
+}
+.story h2 em { font-style: italic; color: var(--terracotta); }
+.story p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  max-width: 480px;
+}
+.story .mini-quote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink);
+  border-left: 3px solid var(--sunshine);
+  padding-left: 20px;
+  margin: 32px 0;
+}
+
+/* Values / Icons row */
+.values {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 80px 40px;
+}
+.values-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+.value-item h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--sunshine);
+}
+.value-item p { font-size: 14px; color: rgba(247, 242, 232, 0.75); line-height: 1.6; }
+.value-num {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  color: var(--sunshine);
+  font-style: italic;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Footer */
+footer {
+  background: var(--cream-deep);
+  padding: 80px 40px 40px;
+  border-top: 1px solid var(--soft-line);
+}
+.footer-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+}
+.footer-brand .logo { font-size: 48px; margin-bottom: 20px; display: block; }
+.footer-brand p {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 300px;
+}
+.footer-col h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.footer-col a {
+  display: block;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.footer-col a:hover { color: var(--terracotta); }
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  border-top: 1px solid var(--soft-line);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* PRODUCT DETAIL PAGE */
+.pdp {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+.pdp-breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 30px; }
+.pdp-breadcrumb a { color: var(--muted); text-decoration: none; cursor: pointer; }
+.pdp-breadcrumb a:hover { color: var(--ink); }
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+.pdp-images {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+}
+.thumb-col { display: flex; flex-direction: column; gap: 8px; }
+.thumb {
+  aspect-ratio: 1;
+  background: var(--cream-deep);
+  cursor: pointer;
+  border: 1px solid var(--soft-line);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s;
+}
+.thumb.active { border-color: var(--ink); }
+.thumb svg { width: 60%; }
+.main-image {
+  aspect-ratio: 4/5;
+  background: var(--cream-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.main-image svg { width: 70%; }
+.pdp-info { padding-top: 20px; }
+.pdp-tag {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--terracotta);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+.pdp-info h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 20px;
+  letter-spacing: -0.015em;
+}
+.pdp-subtitle {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.pdp-price {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+.pdp-desc { font-size: 15px; line-height: 1.7; color: var(--ink-soft); margin-bottom: 36px; max-width: 460px; }
+.color-row { margin-bottom: 28px; }
+.color-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.color-swatches { display: flex; gap: 10px; }
+.swatch {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s;
+  position: relative;
+}
+.swatch:hover { transform: scale(1.1); }
+.swatch.active { border-color: var(--ink); }
+.swatch.active::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+.pdp-actions { display: flex; gap: 12px; margin-bottom: 36px; }
+.pdp-actions .btn { flex: 1; justify-content: center; padding: 18px 24px; }
+.pdp-meta {
+  border-top: 1px solid var(--soft-line);
+  padding-top: 24px;
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.pdp-meta-row { display: flex; justify-content: space-between; }
+.pdp-meta-row span:first-child { color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; }
+
+/* CART */
+.cart-view {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px 120px;
+}
+.cart-view h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 72px;
+  font-weight: 500;
+  margin-bottom: 50px;
+  letter-spacing: -0.02em;
+}
+.cart-view h1 em { color: var(--terracotta); font-style: italic; }
+.cart-empty {
+  text-align: center;
+  padding: 80px 20px;
+  border: 1px dashed var(--soft-line);
+  border-radius: 2px;
+}
+.cart-empty p { font-family: 'Fraunces', serif; font-style: italic; font-size: 20px; color: var(--muted); margin-bottom: 24px; }
+.cart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 60px;
+}
+.cart-items { }
+.cart-item {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--soft-line);
+  align-items: center;
+}
+.cart-item-image {
+  aspect-ratio: 4/5;
+  background: var(--cream-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cart-item-image svg { width: 75%; }
+.cart-item-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; }
+.cart-item-color { font-size: 13px; color: var(--muted); margin: 4px 0 12px; }
+.qty-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.qty-btn {
+  width: 28px; height: 28px;
+  border: 1px solid var(--soft-line);
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+.qty-btn:hover { border-color: var(--ink); }
+.cart-item-right { text-align: right; display: flex; flex-direction: column; justify-content: space-between; height: 100%; align-items: flex-end; gap: 20px; }
+.cart-item-price { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; }
+.cart-remove {
+  background: none; border: none; cursor: pointer;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--muted); font-family: inherit;
+}
+.cart-remove:hover { color: var(--terracotta); }
+
+.cart-summary {
+  background: var(--cream-deep);
+  padding: 36px;
+  border-radius: 2px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+.cart-summary h3 { font-family: 'Fraunces', serif; font-size: 28px; margin-bottom: 24px; font-weight: 500; }
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 15px;
+}
+.summary-row.total {
+  border-top: 1px solid var(--soft-line);
+  margin-top: 12px;
+  padding-top: 20px;
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+.summary-note {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 20px 0;
+}
+
+/* CHECKOUT */
+.checkout-view {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 40px 120px;
+}
+.checkout-view h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 500;
+  margin-bottom: 50px;
+  letter-spacing: -0.02em;
+}
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+}
+.checkout-section { margin-bottom: 40px; }
+.checkout-section h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  letter-spacing: -0.005em;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.form-group input, .form-group select {
+  padding: 14px 16px;
+  border: 1px solid var(--soft-line);
+  background: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s;
+  color: var(--ink);
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.checkout-summary {
+  background: var(--cream-deep);
+  padding: 36px;
+  border-radius: 2px;
+  height: fit-content;
+}
+.order-line {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--soft-line);
+  align-items: center;
+}
+.order-line-image {
+  aspect-ratio: 4/5;
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+}
+.order-line-image svg { width: 80%; }
+.order-line-name { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500; }
+.order-line-qty { font-size: 12px; color: var(--muted); }
+.order-line-price { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500; }
+
+/* Success modal */
+.success-view {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 120px 40px;
+  text-align: center;
+}
+.success-view .icon-sun {
+  width: 120px; height: 120px;
+  background: var(--sunshine);
+  border-radius: 50%;
+  margin: 0 auto 40px;
+  display: flex; align-items: center; justify-content: center;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.success-view h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.success-view h1 em { color: var(--terracotta); font-style: italic; }
+.success-view p {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 18px 24px;
+  border-radius: 2px;
+  font-size: 14px;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast-dot { width: 8px; height: 8px; background: var(--sunshine); border-radius: 50%; }
+
+@media (max-width: 900px) {
+  header { padding: 14px 20px; }
+  .nav { display: none; }
+  .hero { padding: 40px 20px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-sticker { width: 80px; height: 80px; font-size: 11px; top: 20px; right: 20px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .story { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+  .values-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .pdp-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pdp-images { grid-template-columns: 1fr; }
+  .thumb-col { flex-direction: row; }
+  .pdp-info h1 { font-size: 42px; }
+  .cart-grid, .checkout-grid { grid-template-columns: 1fr; }
+  .cart-view h1 { font-size: 48px; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Free shipping on orders over £80</span>
+    <span>The sun's out. So are you.</span>
+    <span>New: summer '26 collection</span>
+    <span>Hand-seeded. Hand-packed. Hand-delivered.</span>
+    <span>Free shipping on orders over £80</span>
+    <span>The sun's out. So are you.</span>
+    <span>New: summer '26 collection</span>
+    <span>Hand-seeded. Hand-packed. Hand-delivered.</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo" onclick="navigate('home')">Lomé</div>
+  <nav class="nav">
+    <a onclick="navigate('home')">Shop</a>
+    <a onclick="navigate('home'); setTimeout(() => document.getElementById('story').scrollIntoView({behavior:'smooth'}), 100);">About</a>
+    <a onclick="navigate('home'); setTimeout(() => document.getElementById('values').scrollIntoView({behavior:'smooth'}), 100);">Why Lomé</a>
+    <a onclick="showToast('Journal launching soon')">Journal</a>
+  </nav>
+  <div class="header-actions">
+    <button onclick="showToast('Search coming soon')">Search</button>
+    <button onclick="showToast('Account coming soon')">Account</button>
+    <button onclick="navigate('cart')">
+      Bag
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HOMEPAGE -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tagline-sup">Summer ‘26 collection</div>
+        <h1>The sun's out.<br><span class="accent italic">So are you.</span></h1>
+        <p class="hero-blurb">Sunglasses for people who live for the long lunch, the rooftop, the train ride south. Four styles. Unisex. Mid-market. Made for the moments worth remembering.</p>
+        <div class="hero-cta-row">
+          <button class="btn" onclick="navigate('home'); setTimeout(() => document.getElementById('products').scrollIntoView({behavior:'smooth'}), 100);">
+            Shop the collection <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn secondary" onclick="navigate('pdp-mira')">Meet the Mira</button>
+        </div>
+      </div>
+      <div style="position: relative;">
+        <div class="hero-visual">
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="110" cy="100" rx="75" ry="75" fill="#1A1A1A"/>
+            <ellipse cx="290" cy="100" rx="75" ry="75" fill="#1A1A1A"/>
+            <path d="M 185 100 Q 200 90 215 100" stroke="#1A1A1A" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M 35 95 L 15 85" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 365 95 L 385 85" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="90" cy="85" rx="18" ry="10" fill="rgba(255,255,255,0.25)"/>
+            <ellipse cx="270" cy="85" rx="18" ry="10" fill="rgba(255,255,255,0.25)"/>
+          </svg>
+        </div>
+        <div class="hero-sticker">Summer<br>just got<br><em style="font-family: 'Fraunces', serif;">real</em></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scroll-indicator">
+    <span class="line"></span>Four pairs, three colourways, one very good summer<span class="line"></span>
+  </div>
+
+  <section class="products" id="products">
+    <div class="section-header">
+      <div>
+        <div class="section-label">The collection</div>
+        <h2>Meet the <em><span class="serif italic">four</span></em></h2>
+      </div>
+      <div style="max-width: 300px; text-align: right; font-family: 'Fraunces', serif; font-style: italic; color: var(--muted); font-size: 15px;">
+        Named after places worth ending up in.
+      </div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card" onclick="navigate('pdp-costa')">
+        <div class="product-image">
+          <div class="product-badge">Bestseller</div>
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="50" width="100" height="60" rx="8" fill="#1A1A1A"/>
+            <rect x="170" y="50" width="100" height="60" rx="8" fill="#1A1A1A"/>
+            <path d="M 130 70 Q 150 62 170 70" stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M 25 60 L 10 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 275 60 L 290 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-name">The Costa<span class="italic-sub">Square wayfarer</span></div>
+          </div>
+          <div class="product-price">£55</div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="navigate('pdp-dune')">
+        <div class="product-image">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 30 75 Q 40 40 80 40 Q 130 40 130 75 Q 125 105 80 110 Q 40 110 30 75 Z" fill="#1A1A1A"/>
+            <path d="M 170 75 Q 175 40 220 40 Q 270 40 270 75 Q 265 105 220 110 Q 180 110 170 75 Z" fill="#1A1A1A"/>
+            <line x1="130" y1="65" x2="170" y2="65" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 25 55 L 10 50" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 275 55 L 290 50" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-name">The Dune<span class="italic-sub">Oversized aviator</span></div>
+          </div>
+          <div class="product-price">£65</div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="navigate('pdp-noor')">
+        <div class="product-image">
+          <div class="product-badge">New</div>
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="85" cy="75" rx="55" ry="28" fill="#1A1A1A"/>
+            <ellipse cx="215" cy="75" rx="55" ry="28" fill="#1A1A1A"/>
+            <line x1="140" y1="72" x2="160" y2="72" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 30 70 L 10 62" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 270 70 L 290 62" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-name">The Noor<span class="italic-sub">90s oval</span></div>
+          </div>
+          <div class="product-price">£60</div>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="navigate('pdp-mira')">
+        <div class="product-image">
+          <div class="product-badge">Hero</div>
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="85" cy="75" r="55" fill="#1A1A1A"/>
+            <circle cx="215" cy="75" r="55" fill="#1A1A1A"/>
+            <path d="M 140 72 Q 150 66 160 72" stroke="#1A1A1A" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M 30 65 L 10 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 270 65 L 290 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-name">The Mira<span class="italic-sub">Oversized round</span></div>
+          </div>
+          <div class="product-price">£75</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-image">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="120" r="70" fill="#F0D16A"/>
+        <path d="M 30 220 Q 150 190 270 220 L 270 280 L 30 280 Z" fill="#F7F2E8" opacity="0.3"/>
+        <ellipse cx="80" cy="225" rx="8" ry="3" fill="#F7F2E8" opacity="0.5"/>
+        <ellipse cx="180" cy="245" rx="12" ry="4" fill="#F7F2E8" opacity="0.5"/>
+        <ellipse cx="240" cy="235" rx="6" ry="2" fill="#F7F2E8" opacity="0.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom: 20px;">Our story</div>
+      <h2>Built for <em>somewhere<br>worth being.</em></h2>
+      <p>Lomé started with a simple idea: you shouldn't have to spend £300 to own a pair of sunglasses that actually look like they cost £300.</p>
+      <p>So we made four. Two classics. Two statements. Every pair designed for the exact moment you'd want to be wearing them, which is almost always somewhere warm, with someone good, doing nothing particularly important.</p>
+      <div class="mini-quote">We don't sell sunglasses. We sell what happens when you're wearing them.</div>
+      <button class="btn secondary" onclick="showToast('About page coming soon')">Read more <span class="btn-arrow">→</span></button>
+    </div>
+  </section>
+
+  <section class="values" id="values">
+    <div class="values-grid">
+      <div class="value-item">
+        <span class="value-num">01 —</span>
+        <h3>UV400 always</h3>
+        <p>Every pair, every style, every colourway. Your eyes are worth the £4 we spend upgrading the lenses.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">02 —</span>
+        <h3>Metal hinges</h3>
+        <p>Because plastic hinges fail by September and we'd rather you wear them for years.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">03 —</span>
+        <h3>30-day returns</h3>
+        <p>Wear them. Post them. Think about it. Send them back if they're not right.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">04 —</span>
+        <h3>Priced to own</h3>
+        <p>Not aspirational. Just affordable. The mark-up is in the marketing, not the product.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Lomé</span>
+        <p>The sun's out. So are you.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="navigate('pdp-costa')">The Costa</a>
+        <a onclick="navigate('pdp-dune')">The Dune</a>
+        <a onclick="navigate('pdp-noor')">The Noor</a>
+        <a onclick="navigate('pdp-mira')">The Mira</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a onclick="showToast('Page coming soon')">Shipping</a>
+        <a onclick="showToast('Page coming soon')">Returns</a>
+        <a onclick="showToast('Page coming soon')">Size guide</a>
+        <a onclick="showToast('Page coming soon')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <a onclick="showToast('@lome.official')">Instagram</a>
+        <a onclick="showToast('@lome.official')">TikTok</a>
+        <a onclick="showToast('newsletter coming soon')">Newsletter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Lomé. All rights reserved.</div>
+      <div>Made with care in London.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- PRODUCT DETAIL PAGES -->
+<div class="view" id="view-pdp-costa">
+  <div class="pdp">
+    <div class="pdp-breadcrumb"><a onclick="navigate('home')">Home</a> / <a onclick="navigate('home')">Shop</a> / The Costa</div>
+    <div class="pdp-grid">
+      <div class="pdp-images">
+        <div class="thumb-col">
+          <div class="thumb active" style="background: #F3E5D0;"><svg viewBox="0 0 100 100"><rect x="10" y="38" width="32" height="22" rx="3" fill="#1A1A1A"/><rect x="58" y="38" width="32" height="22" rx="3" fill="#1A1A1A"/><line x1="42" y1="47" x2="58" y2="47" stroke="#1A1A1A" stroke-width="2"/></svg></div>
+          <div class="thumb" style="background: #3a2d1f;"><svg viewBox="0 0 100 100"><rect x="10" y="38" width="32" height="22" rx="3" fill="#1A1A1A"/><rect x="58" y="38" width="32" height="22" rx="3" fill="#1A1A1A"/><line x1="42" y1="47" x2="58" y2="47" stroke="#1A1A1A" stroke-width="2"/></svg></div>
+          <div class="thumb" style="background: var(--sunshine);"><svg viewBox="0 0 100 100"><rect x="10" y="38" width="32" height="22" rx="3" fill="#1A1A1A"/><rect x="58" y="38" width="32" height="22" rx="3" fill="#1A1A1A"/><line x1="42" y1="47" x2="58" y2="47" stroke="#1A1A1A" stroke-width="2"/></svg></div>
+        </div>
+        <div class="main-image" style="background: #F3E5D0;">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="50" width="100" height="60" rx="8" fill="#1A1A1A"/>
+            <rect x="170" y="50" width="100" height="60" rx="8" fill="#1A1A1A"/>
+            <path d="M 130 70 Q 150 62 170 70" stroke="#1A1A1A" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M 25 60 L 10 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 275 60 L 290 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="pdp-info">
+        <div class="pdp-tag">— The everyday</div>
+        <h1>The Costa</h1>
+        <div class="pdp-subtitle">Square wayfarer, acetate</div>
+        <div class="pdp-price">£55</div>
+        <p class="pdp-desc">The one you reach for. Clean square frame, classic proportions, built for every outfit you already own. Looks right with a linen shirt, a tracksuit, or absolutely nothing planned.</p>
+        <div class="color-row">
+          <div class="color-label">Colour — Black</div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background: #1A1A1A;"></div>
+            <div class="swatch" style="background: #3a2d1f;"></div>
+            <div class="swatch" style="background: var(--sunshine);"></div>
+          </div>
+        </div>
+        <div class="pdp-actions">
+          <button class="btn" onclick="addToCart('The Costa', 55, 'Black')">Add to bag — £55</button>
+          <button class="btn secondary" onclick="showToast('Saved to wishlist')">♡</button>
+        </div>
+        <div class="pdp-meta">
+          <div class="pdp-meta-row"><span>Lens</span><span>UV400, polycarbonate</span></div>
+          <div class="pdp-meta-row"><span>Frame</span><span>Italian acetate</span></div>
+          <div class="pdp-meta-row"><span>Hinges</span><span>Metal, 5-barrel</span></div>
+          <div class="pdp-meta-row"><span>Fits</span><span>Most face shapes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-pdp-dune">
+  <div class="pdp">
+    <div class="pdp-breadcrumb"><a onclick="navigate('home')">Home</a> / <a onclick="navigate('home')">Shop</a> / The Dune</div>
+    <div class="pdp-grid">
+      <div class="pdp-images">
+        <div class="thumb-col">
+          <div class="thumb active" style="background: #D4A972;"><svg viewBox="0 0 100 100"><ellipse cx="30" cy="50" rx="16" ry="14" fill="#1A1A1A"/><ellipse cx="70" cy="50" rx="16" ry="14" fill="#1A1A1A"/></svg></div>
+          <div class="thumb" style="background: #1A1A1A;"><svg viewBox="0 0 100 100"><ellipse cx="30" cy="50" rx="16" ry="14" fill="#1A1A1A"/><ellipse cx="70" cy="50" rx="16" ry="14" fill="#1A1A1A"/></svg></div>
+        </div>
+        <div class="main-image" style="background: #D4A972;">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 30 75 Q 40 40 80 40 Q 130 40 130 75 Q 125 105 80 110 Q 40 110 30 75 Z" fill="#1A1A1A"/>
+            <path d="M 170 75 Q 175 40 220 40 Q 270 40 270 75 Q 265 105 220 110 Q 180 110 170 75 Z" fill="#1A1A1A"/>
+            <line x1="130" y1="65" x2="170" y2="65" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 25 55 L 10 50" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 275 55 L 290 50" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="pdp-info">
+        <div class="pdp-tag">— The golden hour pair</div>
+        <h1>The Dune</h1>
+        <div class="pdp-subtitle">Oversized aviator, metal frame</div>
+        <div class="pdp-price">£65</div>
+        <p class="pdp-desc">Warm, oversized, absolutely 2026. Gold metal frame, amber tinted lenses. Made for the last hour of daylight, the first cold drink, the best version of whoever you are that week.</p>
+        <div class="color-row">
+          <div class="color-label">Colour — Gold / Amber</div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background: #D4A972;"></div>
+            <div class="swatch" style="background: #1A1A1A;"></div>
+          </div>
+        </div>
+        <div class="pdp-actions">
+          <button class="btn" onclick="addToCart('The Dune', 65, 'Gold / Amber')">Add to bag — £65</button>
+          <button class="btn secondary" onclick="showToast('Saved to wishlist')">♡</button>
+        </div>
+        <div class="pdp-meta">
+          <div class="pdp-meta-row"><span>Lens</span><span>UV400, CR-39, amber tint</span></div>
+          <div class="pdp-meta-row"><span>Frame</span><span>Gold-finish metal</span></div>
+          <div class="pdp-meta-row"><span>Weight</span><span>18g</span></div>
+          <div class="pdp-meta-row"><span>Fits</span><span>Medium to large faces</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-pdp-noor">
+  <div class="pdp">
+    <div class="pdp-breadcrumb"><a onclick="navigate('home')">Home</a> / <a onclick="navigate('home')">Shop</a> / The Noor</div>
+    <div class="pdp-grid">
+      <div class="pdp-images">
+        <div class="thumb-col">
+          <div class="thumb active" style="background: #2A3845;"><svg viewBox="0 0 100 100"><ellipse cx="30" cy="50" rx="18" ry="10" fill="#1A1A1A"/><ellipse cx="70" cy="50" rx="18" ry="10" fill="#1A1A1A"/></svg></div>
+        </div>
+        <div class="main-image" style="background: #2A3845;">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="85" cy="75" rx="55" ry="28" fill="#1A1A1A"/>
+            <ellipse cx="215" cy="75" rx="55" ry="28" fill="#1A1A1A"/>
+            <line x1="140" y1="72" x2="160" y2="72" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 30 70 L 10 62" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 270 70 L 290 62" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="pdp-info">
+        <div class="pdp-tag">— The city pair</div>
+        <h1>The Noor</h1>
+        <div class="pdp-subtitle">90s oval, black acetate</div>
+        <div class="pdp-price">£60</div>
+        <p class="pdp-desc">Small, sharp, slightly intimidating. The pair you wear on the train, at the gallery, out for coffee with someone you want to impress but aren't about to admit it.</p>
+        <div class="color-row">
+          <div class="color-label">Colour — Jet black</div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background: #1A1A1A;"></div>
+          </div>
+        </div>
+        <div class="pdp-actions">
+          <button class="btn" onclick="addToCart('The Noor', 60, 'Jet black')">Add to bag — £60</button>
+          <button class="btn secondary" onclick="showToast('Saved to wishlist')">♡</button>
+        </div>
+        <div class="pdp-meta">
+          <div class="pdp-meta-row"><span>Lens</span><span>UV400, smoke tint</span></div>
+          <div class="pdp-meta-row"><span>Frame</span><span>Italian acetate</span></div>
+          <div class="pdp-meta-row"><span>Inspired by</span><span>Carolyn Bessette, 1996</span></div>
+          <div class="pdp-meta-row"><span>Fits</span><span>Narrow to medium faces</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-pdp-mira">
+  <div class="pdp">
+    <div class="pdp-breadcrumb"><a onclick="navigate('home')">Home</a> / <a onclick="navigate('home')">Shop</a> / The Mira</div>
+    <div class="pdp-grid">
+      <div class="pdp-images">
+        <div class="thumb-col">
+          <div class="thumb active" style="background: #E8B896;"><svg viewBox="0 0 100 100"><circle cx="30" cy="50" r="16" fill="#1A1A1A"/><circle cx="70" cy="50" r="16" fill="#1A1A1A"/></svg></div>
+        </div>
+        <div class="main-image" style="background: #E8B896;">
+          <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="85" cy="75" r="55" fill="#1A1A1A"/>
+            <circle cx="215" cy="75" r="55" fill="#1A1A1A"/>
+            <path d="M 140 72 Q 150 66 160 72" stroke="#1A1A1A" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M 30 65 L 10 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 270 65 L 290 55" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="pdp-info">
+        <div class="pdp-tag">— The one for the photograph</div>
+        <h1>The Mira</h1>
+        <div class="pdp-subtitle">Oversized round, cream acetate</div>
+        <div class="pdp-price">£75</div>
+        <p class="pdp-desc">Big, warm, impossible to ignore. Cream acetate frame, brown gradient lens. Made for poolside, passenger seat, first day of the holiday. The pair that earns its place in every roll of film.</p>
+        <div class="color-row">
+          <div class="color-label">Colour — Cream / brown gradient</div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background: #E8B896;"></div>
+          </div>
+        </div>
+        <div class="pdp-actions">
+          <button class="btn" onclick="addToCart('The Mira', 75, 'Cream / brown')">Add to bag — £75</button>
+          <button class="btn secondary" onclick="showToast('Saved to wishlist')">♡</button>
+        </div>
+        <div class="pdp-meta">
+          <div class="pdp-meta-row"><span>Lens</span><span>UV400, gradient brown</span></div>
+          <div class="pdp-meta-row"><span>Frame</span><span>Italian acetate, cream</span></div>
+          <div class="pdp-meta-row"><span>Best for</span><span>Holiday, pool, golden hour</span></div>
+          <div class="pdp-meta-row"><span>Fits</span><span>Medium to large faces</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART VIEW -->
+<div class="view" id="view-cart">
+  <div class="cart-view">
+    <h1>Your <em>bag.</em></h1>
+    <div id="cart-content"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT VIEW -->
+<div class="view" id="view-checkout">
+  <div class="checkout-view">
+    <h1>Checkout</h1>
+    <div class="checkout-grid">
+      <div>
+        <div class="checkout-section">
+          <h3>Contact</h3>
+          <div class="form-group full">
+            <label>Email</label>
+            <input type="email" placeholder="you@somewhere.com" value="demo@lome.com">
+          </div>
+        </div>
+        <div class="checkout-section">
+          <h3>Shipping address</h3>
+          <div class="form-row">
+            <div class="form-group"><label>First name</label><input type="text" value="Demo"></div>
+            <div class="form-group"><label>Last name</label><input type="text" value="User"></div>
+          </div>
+          <div class="form-group full" style="margin-bottom: 14px;"><label>Address</label><input type="text" value="123 Sunshine Lane"></div>
+          <div class="form-row">
+            <div class="form-group"><label>City</label><input type="text" value="London"></div>
+            <div class="form-group"><label>Postcode</label><input type="text" value="E8 3AB"></div>
+          </div>
+          <div class="form-group full"><label>Country</label><select><option>United Kingdom</option><option>France</option><option>Spain</option><option>Italy</option><option>Morocco</option></select></div>
+        </div>
+        <div class="checkout-section">
+          <h3>Payment</h3>
+          <div class="form-group full" style="margin-bottom: 14px;"><label>Card number</label><input type="text" value="4242 4242 4242 4242"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Expiry</label><input type="text" value="12 / 28"></div>
+            <div class="form-group"><label>CVC</label><input type="text" value="123"></div>
+          </div>
+        </div>
+        <button class="btn" style="width: 100%; justify-content: center; padding: 20px;" onclick="completeOrder()">Complete order <span class="btn-arrow">→</span></button>
+      </div>
+      <div class="checkout-summary">
+        <h3>Order summary</h3>
+        <div id="checkout-lines"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">£0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="co-shipping">Free</span></div>
+        <div class="summary-row total"><span>Total</span><span id="co-total">£0</span></div>
+        <div class="summary-note">Hand-packed in London. With you in 2 to 4 working days.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS VIEW -->
+<div class="view" id="view-success">
+  <div class="success-view">
+    <div class="icon-sun">
+      <svg viewBox="0 0 60 60" width="60" height="60">
+        <circle cx="30" cy="30" r="12" fill="#1A1A1A"/>
+        <g stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round">
+          <line x1="30" y1="5" x2="30" y2="12"/>
+          <line x1="30" y1="48" x2="30" y2="55"/>
+          <line x1="5" y1="30" x2="12" y2="30"/>
+          <line x1="48" y1="30" x2="55" y2="30"/>
+          <line x1="12" y1="12" x2="17" y2="17"/>
+          <line x1="43" y1="43" x2="48" y2="48"/>
+          <line x1="48" y1="12" x2="43" y2="17"/>
+          <line x1="17" y1="43" x2="12" y2="48"/>
+        </g>
+      </svg>
+    </div>
+    <h1>The sun's <em>out.</em></h1>
+    <p>Your order's on its way. We'll email the tracking details shortly.</p>
+    <button class="btn" onclick="navigate('home')">Keep browsing <span class="btn-arrow">→</span></button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toast-text">Added to bag</span></div>
+
+<script>
+let cart = [];
+
+function navigate(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + view);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (view === 'cart') renderCart();
+  if (view === 'checkout') renderCheckout();
+}
+
+function showToast(text) {
+  document.getElementById('toast-text').textContent = text;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function addToCart(name, price, color) {
+  const existing = cart.find(i => i.name === name && i.color === color);
+  if (existing) existing.qty += 1;
+  else cart.push({ name, price, color, qty: 1 });
+  updateCartCount();
+  showToast(name + ' added to bag');
+}
+
+function updateCartCount() {
+  const total = cart.reduce((sum, i) => sum + i.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartCount();
+  renderCart();
+}
+
+function removeItem(idx) {
+  cart.splice(idx, 1);
+  updateCartCount();
+  renderCart();
+}
+
+const productSvgs = {
+  'The Costa': '<svg viewBox="0 0 300 150"><rect x="30" y="50" width="100" height="60" rx="8" fill="#1A1A1A"/><rect x="170" y="50" width="100" height="60" rx="8" fill="#1A1A1A"/><path d="M 130 70 Q 150 62 170 70" stroke="#1A1A1A" stroke-width="6" fill="none"/></svg>',
+  'The Dune': '<svg viewBox="0 0 300 150"><path d="M 30 75 Q 40 40 80 40 Q 130 40 130 75 Q 125 105 80 110 Q 40 110 30 75 Z" fill="#1A1A1A"/><path d="M 170 75 Q 175 40 220 40 Q 270 40 270 75 Q 265 105 220 110 Q 180 110 170 75 Z" fill="#1A1A1A"/><line x1="130" y1="65" x2="170" y2="65" stroke="#1A1A1A" stroke-width="4"/></svg>',
+  'The Noor': '<svg viewBox="0 0 300 150"><ellipse cx="85" cy="75" rx="55" ry="28" fill="#1A1A1A"/><ellipse cx="215" cy="75" rx="55" ry="28" fill="#1A1A1A"/><line x1="140" y1="72" x2="160" y2="72" stroke="#1A1A1A" stroke-width="5"/></svg>',
+  'The Mira': '<svg viewBox="0 0 300 150"><circle cx="85" cy="75" r="55" fill="#1A1A1A"/><circle cx="215" cy="75" r="55" fill="#1A1A1A"/><path d="M 140 72 Q 150 66 160 72" stroke="#1A1A1A" stroke-width="5" fill="none"/></svg>'
+};
+
+const productBgs = {
+  'The Costa': '#F3E5D0',
+  'The Dune': '#D4A972',
+  'The Noor': '#2A3845',
+  'The Mira': '#E8B896'
+};
+
+function renderCart() {
+  const container = document.getElementById('cart-content');
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <p>Your bag is empty. The sun isn't.</p>
+        <button class="btn" onclick="navigate('home')">Start browsing <span class="btn-arrow">→</span></button>
+      </div>`;
+    return;
+  }
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const shipping = subtotal >= 80 ? 0 : 5;
+  const total = subtotal + shipping;
+  container.innerHTML = `
+    <div class="cart-grid">
+      <div class="cart-items">
+        ${cart.map((item, idx) => `
+          <div class="cart-item">
+            <div class="cart-item-image" style="background: ${productBgs[item.name]};">${productSvgs[item.name]}</div>
+            <div>
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-color">${item.color}</div>
+              <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+            <div class="cart-item-right">
+              <div class="cart-item-price">£${item.price * item.qty}</div>
+              <button class="cart-remove" onclick="removeItem(${idx})">Remove</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="cart-summary">
+        <h3>Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span>£${subtotal}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>${shipping === 0 ? 'Free' : '£' + shipping}</span></div>
+        <div class="summary-row total"><span>Total</span><span>£${total}</span></div>
+        <div class="summary-note">${subtotal < 80 ? 'Add £' + (80 - subtotal) + ' for free shipping.' : 'Free shipping unlocked.'}</div>
+        <button class="btn" style="width: 100%; justify-content: center; padding: 18px;" onclick="navigate('checkout')">Checkout <span class="btn-arrow">→</span></button>
+      </div>
+    </div>`;
+}
+
+function renderCheckout() {
+  if (cart.length === 0) { navigate('home'); return; }
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const shipping = subtotal >= 80 ? 0 : 5;
+  const total = subtotal + shipping;
+  document.getElementById('checkout-lines').innerHTML = cart.map(item => `
+    <div class="order-line">
+      <div class="order-line-image" style="background: ${productBgs[item.name]};">${productSvgs[item.name]}</div>
+      <div>
+        <div class="order-line-name">${item.name}</div>
+        <div class="order-line-qty">${item.color} · qty ${item.qty}</div>
+      </div>
+      <div class="order-line-price">£${item.price * item.qty}</div>
+    </div>
+  `).join('');
+  document.getElementById('co-subtotal').textContent = '£' + subtotal;
+  document.getElementById('co-shipping').textContent = shipping === 0 ? 'Free' : '£' + shipping;
+  document.getElementById('co-total').textContent = '£' + total;
+}
+
+function completeOrder() {
+  cart = [];
+  updateCartCount();
+  navigate('success');
+}
+</script>
+</body>
+</html>
